@@ -1,0 +1,92 @@
+<?php
+    // error_reporting(E_ALL);
+    // ini_set('display_errors', 1);
+    require __DIR__ . '/config/init.php';
+    $isAdmin = false;
+?>
+
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        
+        <title>Inscription Enfant</title>
+        
+        <link rel="stylesheet" href="assets/css/style.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.2/dist/cerulean/bootstrap.min.css" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    </head>
+
+    <body class="bg-light">
+        <?php
+            require __DIR__ . '/includes/navbar.php';
+        ?>
+        
+        <!-- Intégration zone de texte pour Dylan -->
+        <!-- <textarea id="AdminTextArea" placeholder="Décrire le bal ..."></textarea> -->
+        <!-- <button onclick="getRandomSelection()">Afficher un mot aléatoire</button> -->
+
+        <div class="container mt-5">
+            <div class="card shadow p-4">
+                <h3 class="mb-4">Formulaire d'inscription</h3>
+
+                <?php if (isset($_GET['success'])): ?>
+                    <div class="alert alert-success">Inscription enregistrée. Merci !</div>
+                <?php endif; ?>
+
+                <form action="traitement.php" method="POST" autocomplete="off">
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token()) ?>" />
+                    <input class="form-control mb-3" type="text" name="nom" placeholder="Nom" autocomplete="off" required />
+                    <input class="form-control mb-3" type="text" name="prenom" placeholder="Prénom" autocomplete="off" required />
+                    <input class="form-control mb-3" type="email" name="email_parent" placeholder="Email parent" autocomplete="off" required />
+
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" name="autorisation" />
+                        <label class="form-check-label">Autorisé à rentrer seul</label>
+                    </div>
+
+                    <label>Apporte :</label>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="apporte[]" value="sucre" />
+                        <label class="form-check-label">Sucré</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="apporte[]" value="sale" />
+                        <label class="form-check-label">Salé</label>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" name="apporte[]" value="boisson" />
+                        <label class="form-check-label">Boisson</label>
+                    </div>
+
+                    <button class="btn btn-primary w-100">S'inscrire</button>
+                </form>
+            </div>
+        </div>
+        
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+        <script>
+            function getRandomSelection()
+            {
+                const textArea = document.getElementById('AdminTextArea');
+                const text = textArea.value.trim();
+
+                if(!text)
+                {
+                    alert("Saisissez quelque chose dans la zone de texte !");
+                    return;
+                }
+
+                // Séparer le texte en mots
+                const words = text.split(/\s+/);
+                const randomWord = words[Math.floor(Math.random() * words.length)];
+
+                alert("Mot aléatoire : "+ randomWord);
+            }
+        </script>
+    </body>
+</html>
